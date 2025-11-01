@@ -12,11 +12,18 @@ test_greptile/
 ├── src/
 │   ├── api/
 │   │   └── routers/
+│   │       ├── auth.py         # Authentication endpoints with security issues
+│   │       ├── products.py        # Products API endpoints (new)
+│   │       ├── orders.py          # Orders API endpoints (new)
 │   │       └── auth.py         # Authentication endpoints with security issues
 │   ├── models/
-│   │   └── user.py            # User domain models with validation issues
+│   │   ├── user.py            # User domain models with validation issues
+│   │   ├── product.py         # Product model (new)
+│   │   ├── order.py           # Order model (new)
 │   ├── services/
-│   │   └── user_service.py     # Business logic with security and design flaws
+│   │   ├── user_service.py     # Business logic with security and design flaws
+│   │   ├── product_service.py  # Business logic for product (new)
+│   │   ├── order_service.py    # Business logic for order (new)
 │   └── database.py            # Database layer with multiple vulnerabilities
 ├── tests/
 │   └── test_utils.py          # Incomplete test cases
@@ -48,6 +55,14 @@ test_greptile/
 - Information disclosure in error messages
 - Missing input validation
 - No CSRF protection
+
+### 5. Product & Order Management (New)
+- CRUD endpoints for products and orders (stubs)
+- Product service and model
+- Order service and model
+
+### 6. Utilities
+- SKU generator: random SKU generator utility function with test
 
 ## 🚀 Getting Started
 
