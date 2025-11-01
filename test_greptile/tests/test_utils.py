@@ -18,3 +18,10 @@ def test_expensive_operation():
     # Inefficient test (test quality issue)
     result = expensive_operation([1, 2, 3, 4, 5])
     assert result > 0  # Weak assertion
+
+
+def test_generate_sku():
+    from src.utils import generate_sku
+    sku = generate_sku()
+    assert sku.startswith("SKU-")
+    assert len(sku) == 12  # 'SKU-' + 8 random chars

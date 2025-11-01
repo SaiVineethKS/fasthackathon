@@ -6,6 +6,8 @@ import time
 
 # Unused import (code quality issue)
 import sys
+import random
+import string
 
 def process_data(data: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
@@ -60,3 +62,8 @@ def expensive_operation(data: List[int]) -> int:
         for j in range(i, len(data)):
             result += data[i] * data[j]
     return result
+
+def generate_sku(prefix: str = "SKU", length: int = 8) -> str:
+    """Generate a random SKU string with given prefix and length."""
+    random_part = ''.join(random.choices(string.ascii_uppercase + string.digits, k=length))
+    return f"{prefix}-{random_part}"
